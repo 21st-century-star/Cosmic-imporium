@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>नयाँ लुगा थप्ने पेज | कस्मिक एम्पोरियम</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>कस्मिक एम्पोरियम: नयाँ लुगा थप्ने</h1>
+
+    <!-- Login -->
+    <section class="card" id="loginBox" hidden>
+      <h2>लगइन गर्नुहोस्</h2>
+      <label for="email">इमेल</label>
+      <input id="email" type="email" autocomplete="username">
+      <label for="password">पासवर्ड</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <button id="loginBtn">लगइन गर्नुहोस्</button>
+      <p class="msg" id="loginMsg"></p>
+    </section>
+
+    <!-- Admin -->
+    <section id="adminBox" hidden>
+      <div class="card">
+        <div class="topbar">
+          <span id="who"></span>
+          <button class="secondary" id="logoutBtn">लगआउट</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>नयाँ लुगा थप्नुहोस्</h2>
+
+        <label class="big-btn" for="photo">📷 फोटो छान्नुहोस्</label>
+        <input type="file" id="photo" accept="image/*">
+        <img id="preview" alt="छानिएको फोटो">
+
+        <label for="name">लुगाको नाम</label>
+        <input id="name" placeholder="जस्तै: महिलाको कुर्ता">
+
+        <label for="price">मूल्य</label>
+        <input id="price" placeholder="जस्तै: रु. १,२००">
+
+        <label for="category">कसका लागि</label>
+        <select id="category">
+          <option>महिलाका लागि</option>
+          <option>पुरुषका लागि</option>
+          <option>बालबालिकाका लागि</option>
+          <option>ज्येष्ठ नागरिकका लागि</option>
+        </select>
+
+        <button class="save-btn" id="saveBtn">✅ साइटमा राख्नुहोस्</button>
+        <p class="msg" id="saveMsg"></p>
+      </div>
+
+      <div class="card">
+        <h2>साइटमा भएका लुगाहरू</h2>
+        <div id="list">लोड हुँदैछ...</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
