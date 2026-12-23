@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>नयाँ लुगा थप्ने पेज | कस्मिक एम्पोरियम</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+      font-size: 20px;
+      background: #F3EAFB;
+      color: #2E1D40;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px; }
+    h1 { color: #4B2A6B; font-size: 1.6rem; margin: 10px 0 20px; }
+    h2 { color: #6B3FA0; font-size: 1.4rem; margin: 6px 0 14px; }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(75, 42, 107, 0.1);
+      margin-bottom: 20px;
+    }
+    label { display: block; font-weight: 700; color: #4B2A6B; margin-top: 10px; }
+    input, select {
+      width: 100%;
+      font: inherit;
+      font-size: 20px;
+      padding: 14px;
+      border: 2px solid #D9C6EC;
+      border-radius: 14px;
+      margin: 6px 0 12px;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: #8E5BB5; }
+    button, .big-btn {
+      display: block;
+      width: 100%;
+      font: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-top: 12px;
+      cursor: pointer;
+      background: #6B3FA0;
+      color: #fff;
+      text-align: center;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .big-btn { background: #8E5BB5; }
+    .save-btn { background: #25D366; color: #fff; }
+    .secondary {
+      width: auto;
+      display: inline-block;
+      background: #fff;
+      color: #6B3FA0;
+      border: 2px solid #6B3FA0;
+      padding: 10px 16px;
+      font-size: 17px;
+      margin: 0;
+    }
+    .del {
+      width: auto;
+      display: inline-block;
+      background: #fff;
+      color: #B3261E;
+      border: 2px solid #B3261E;
+      padding: 10px 14px;
+      font-size: 17px;
+      margin: 0;
+    }
+    #photo { display: none; }
+    #preview {
+      display: none;
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 16px;
+      margin: 12px 0 4px;
+      background: #F3EAFB;
+    }
+    .msg { font-size: 18px; color: #4B2A6B; min-height: 28px; margin-top: 10px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #EEE;
+    }
+    .row img { width: 96px; height: 120px; object-fit: cover; border-radius: 12px; }
+    .row-text { display: flex; flex-direction: column; }
+    .row-text strong { font-size: 19px; }
+    .row-text span { color: #6A587E; font-size: 17px; }
+    .row .del { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>कस्मिक एम्पोरियम: नयाँ लुगा थप्ने</h1>
+
+    <!-- Login -->
+    <section class="card" id="loginBox" hidden>
+      <h2>लगइन गर्नुहोस्</h2>
+      <label for="email">इमेल</label>
+      <input id="email" type="email" autocomplete="username">
+      <label for="password">पासवर्ड</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <button id="loginBtn">लगइन गर्नुहोस्</button>
+      <p class="msg" id="loginMsg"></p>
+    </section>
+
+    <!-- Admin -->
+    <section id="adminBox" hidden>
+      <div class="card">
+        <div class="topbar">
+          <span id="who"></span>
+          <button class="secondary" id="logoutBtn">लगआउट</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>नयाँ लुगा थप्नुहोस्</h2>
+
+        <label class="big-btn" for="photo">📷 फोटो छान्नुहोस्</label>
+        <input type="file" id="photo" accept="image/*">
+        <img id="preview" alt="छानिएको फोटो">
+
+        <label for="name">लुगाको नाम</label>
+        <input id="name" placeholder="जस्तै: महिलाको कुर्ता">
+
+        <label for="price">मूल्य</label>
+        <input id="price" placeholder="जस्तै: रु. १,२००">
+
+        <label for="category">कसका लागि</label>
+        <select id="category">
+          <option>महिलाका लागि</option>
+          <option>पुरुषका लागि</option>
+          <option>बालबालिकाका लागि</option>
+          <option>ज्येष्ठ नागरिकका लागि</option>
+        </select>
+
+        <button class="save-btn" id="saveBtn">✅ साइटमा राख्नुहोस्</button>
+        <p class="msg" id="saveMsg"></p>
+      </div>
+
+      <div class="card">
+        <h2>साइटमा भएका लुगाहरू</h2>
+        <div id="list">लोड हुँदैछ...</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, doc,
+      query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { firebaseConfig } from "./config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    let photoData = null;
+
+    // ---------- Login ----------
+    $('loginBtn').addEventListener('click', async () => {
+      $('loginMsg').textContent = 'लगइन हुँदैछ...';
+      try {
+        await signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value);
+        $('loginMsg').textContent = '';
+      } catch (err) {
+        console.error(err);
+        $('loginMsg').textContent = 'इमेल वा पासवर्ड मिलेन। फेरि प्रयास गर्नुहोस्।';
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      $('loginBox').hidden = !!user;
+      $('adminBox').hidden = !user;
+      if (user) {
+        $('who').textContent = 'लगइन भएको: ' + user.email;
+        loadList();
+      }
+    });
+
+    // ---------- Photo selection ----------
+    $('photo').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      $('saveMsg').textContent = 'फोटो तयार हुँदैछ...';
+      try {
+        photoData = await compressImage(file);
+        $('preview').src = photoData;
+        $('preview').style.display = 'block';
+        $('saveMsg').textContent = '';
+      } catch (err) {
+        console.error(err);
+        $('saveMsg').textContent = 'यो फोटो खुलेन। अर्को फोटो छान्नुहोस्।';
+      }
+    });
+
+    // Resize the photo so it loads fast and fits in the database
+    async function compressImage(file) {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = reject;
+        i.src = url;
+      });
+      URL.revokeObjectURL(url);
+
+      const max = 900;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) {
+        const ratio = Math.min(max / w, max / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+      let quality = 0.8;
+      let out = canvas.toDataURL('image/jpeg', quality);
+      while (out.length > 900000 && quality > 0.3) {
+        quality -= 0.1;
+        out = canvas.toDataURL('image/jpeg', quality);
+      }
+      return out;
+    }
+
+    // ---------- Save ----------
+    $('saveBtn').addEventListener('click', async () => {
+      const name = $('name').value.trim();
+      if (!photoData) { $('saveMsg').textContent = 'पहिले फोटो छान्नुहोस्।'; return; }
+      if (!name) { $('saveMsg').textContent = 'लुगाको नाम लेख्नुहोस्।'; return; }
+
+      $('saveBtn').disabled = true;
+      $('saveMsg').textContent = 'सेभ हुँदैछ, कृपया पर्खनुहोस्...';
+      try {
+        await addDoc(collection(db, 'arrivals'), {
+          name,
+          price: $('price').value.trim() || 'मूल्य सोध्नुहोस्',
+          category: $('category').value,
+          image: photoData,
+          createdAt: serverTimestamp()
+        });
+        $('saveMsg').textContent = '✅ लुगा साइटमा थपियो!';
+        photoData = null;
+        $('preview').style.display = 'none';
+        $('name').value = '';
+        $('price').value = '';
+        $('photo').value = '';
+        loadList();
+      } catch (err) {
+        console.error(err);
+        $('saveMsg').textContent = 'सेभ गर्न सकिएन। इन्टरनेट जडान जाँच गर्नुहोस्।';
+      }
+      $('saveBtn').disabled = false;
+    });
+
+    // ---------- List and delete ----------
+    async function loadList() {
+      const list = $('list');
+      list.textContent = 'लोड हुँदैछ...';
+      try {
+        const snap = await getDocs(query(collection(db, 'arrivals'), orderBy('createdAt', 'desc')));
+        list.innerHTML = '';
+        if (snap.empty) {
+          list.textContent = 'अहिले कुनै लुगा थपिएको छैन।';
+          return;
+        }
+        snap.forEach((d) => {
+          const item = d.data();
+          const row = document.createElement('div');
+          row.className = 'row';
+
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.alt = item.name;
+
+          const text = document.createElement('div');
+          text.className = 'row-text';
+          const strong = document.createElement('strong');
+          strong.textContent = item.name;
+          const span = document.createElement('span');
+          span.textContent = `${item.price} · ${item.category}`;
+          text.append(strong, span);
+
+          const del = document.createElement('button');
+          del.className = 'del';
+          del.textContent = '🗑 हटाउनुहोस्';
+          del.addEventListener('click', async () => {
+            if (!confirm('यो लुगा साइटबाट हटाउने हो?')) return;
+            await deleteDoc(doc(db, 'arrivals', d.id));
+            loadList();
+          });
+
+          row.append(img, text, del);
+          list.append(row);
+        });
+      } catch (err) {
+        console.error(err);
+        list.textContent = 'सूची लोड गर्न सकिएन। config.js सही छ कि जाँच गर्नुहोस्।';
+      }
+    }
+  </script>
+</body>
+</html>
